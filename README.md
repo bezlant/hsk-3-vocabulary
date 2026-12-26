@@ -27,8 +27,9 @@ HSK 7, 8 and 9 share one vocabulary band in the syllabus, so they share one file
 | `hsk-3.0-vocabulary.csv` / `.json` | 10,898 rows, one per distinct word, with the level that introduces it |
 | `by-level/hsk-1` through `by-level/hsk-7-9` | the words each level introduces (300, 197, 493, 990, 1,579, 1,777, 5,562) |
 | `hsk-2.0-to-3.0-changes.csv` / `.json` | 11,087 rows, one per word in either standard, with its old level, new level and what changed |
+| `hsk-3.0-vocabulary-ko.csv` / `.json` | the same 10,898 rows in the same order, with a `korean` column (CSV) or array (JSON) of short Korean meanings |
 
-Columns are `simplified`, `traditional`, `pinyin`, `level`, `definitions`. In CSV, multiple definitions are joined with `; `; in JSON they are an array. Pinyin is the citation reading with tone marks, before tone sandhi. The change list uses `simplified`, `hsk_2_level`, `hsk_3_level`, `status`, where status is one of `added`, `removed`, `same_level`, `moved_up`, `moved_down`.
+Columns are `simplified`, `traditional`, `pinyin`, `level`, `definitions`. The `-ko` files add `korean`, with several Korean meanings joined by `; ` in CSV. In CSV, multiple definitions are joined with `; `; in JSON they are an array. Pinyin is the citation reading with tone marks, before tone sandhi. The change list uses `simplified`, `hsk_2_level`, `hsk_3_level`, `status`, where status is one of `added`, `removed`, `same_level`, `moved_up`, `moved_down`.
 
 Filtering the combined file by `level` gives 300, 497, 990, 1,980, 3,559, 5,336 and 10,898 words, one or two above the cleaned cumulative counts in the table. Two words explain the gap: 有点儿 is in the HSK 1 file but not in HSK 2 and above, and 有时 is in the HSK 2 file but not in HSK 3 and above, because the higher files store them as 有一点儿 and 有时候. To reproduce the published cumulative lists exactly, drop 有点儿 from HSK 2 upward and 有时 from HSK 3 upward.
 
@@ -47,6 +48,10 @@ The official PDF numbers its entries cumulatively and repeats written forms acro
 All rights in the syllabus and in GF 0025-2021 stay with their publishers. This repository holds extracted words, levels and readings only. It does not reproduce the syllabus PDF, its layout, or CTI and 汉考国际 branding, and nothing here is an official product of CTI, CLEC or 教育部.
 
 This build used the CC-CEDICT release dated 2026-01-02 (124,260 entries). `scripts/build_hsk_dataset.py` in the HSKStory repository regenerates every file here; a later CC-CEDICT release can change definitions and a few traditional forms.
+
+## Korean meanings
+
+The `-ko` files add short Korean meanings for all 10,898 words. 6,289 of them come from the Korean Wiktionary (via the [kaikki.org](https://kaikki.org/kowiktionary/rawdata.html) extract, CC BY-SA 4.0 / GFDL). The other 4,609 words had no Korean meaning there; their meanings were newly written in Korean after checking Korean-Chinese dictionaries and Chinese dictionaries, without copying dictionary sentences. The Korean meanings are shared under CC BY-SA 4.0 like the rest of this repository.
 
 ## License
 
